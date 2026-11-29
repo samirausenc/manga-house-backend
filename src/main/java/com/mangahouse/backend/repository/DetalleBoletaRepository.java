@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface DetalleBoletaRepository extends JpaRepository<DetalleBoleta, Long> {
     List<DetalleBoleta> findByBoletaId(Long boletaId);
+    boolean existsByProductoId(Long productoId);
 }
