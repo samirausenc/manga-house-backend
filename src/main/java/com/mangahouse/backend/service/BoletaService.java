@@ -49,6 +49,14 @@ public class BoletaService {
         return aResponse(buscar(id));
     }
 
+    /** Crea la compra a nombre del usuario que inició sesión (se identifica por el email del token). */
+    @Transactional
+    public BoletaResponse crearPorEmail(String email, List<ItemBoletaRequest> items) {
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado: " + email));
+        return crear(usuario.getId(), items);
+    }
+
     /**
      * Regla de negocio principal: crear una compra.
      * - Verifica que cada producto exista y que haya stock suficiente.
